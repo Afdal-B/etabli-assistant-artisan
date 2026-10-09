@@ -1,0 +1,74 @@
+services:
+  api:
+    build: ./api
+    restart: on-failure
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MCP_SERVER_URL: http://mcp-server:3001/mcp
+      DATA_DIR: /data
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - ./data:/data
+    depends_on:
+      - mcp-server
+      - qdrant
+
+  mcp-server:
+    build: ./mcp-server
+    ports:
+      - "3001:3001"
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data
+
+  n8n-import:
+    image: n8nio/n8n:3.5.4
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        n8n import:credentials --input=/workflows/credentials-mailpit.json &&
+        n8n import:workflow --input=/workflows/assistant-artisan.json &&
+        n8n publish:workflow --id=assistantArtisan
+    environment: &n8n-env
+      GENERIC_TIMEZONE: Europe/Paris
+      TZ: Europe/Paris
+      N8N_SECURE_COOKIE: "false"
+    volumes: &n8n-volumes
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/workflows:ro
+
+  n8n:
+    image: n8nio/n8n:3.5.4
+    ports:
+      - "5678:5678"
+    environment: *n8n-env
+    volumes: *n8n-volumes
+    depends_on:
+      n8n-import:
+        condition: service_completed_successfully
+      api:
+        condition: service_started
+      mailpit:
+        condition: service_started
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+volumes:
+  n8n_data:
+  qdrant_data:

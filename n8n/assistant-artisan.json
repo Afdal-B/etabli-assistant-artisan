@@ -1,0 +1,638 @@
+{
+  "name": "Assistant Plomberie Durand",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "demande-client",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "E-mail du client",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "wh-demande-client",
+      "id": "wh-demande-client"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/demandes",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "response": {
+            "response": {}
+          },
+          "timeout": 120000
+        }
+      },
+      "name": "API : préparer le brouillon",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "n-api-demandes"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Construit l'e-mail envoyé à l'artisan pour qu'il valide ou refuse le brouillon.\n// Adresse de n8n vue depuis le navigateur de l'artisan (liens Valider / Refuser) :\nconst N8N = \"http://localhost:5678\";\n\nconst b = $json;\nconst r = b.resultat;\nconst brouillon = r.brouillon;\nconst verif = r.verification;\n\nconst esc = (t) => String(t ?? \"\").replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");\nconst eur = (n) => Number(n).toFixed(2).replace(\".\", \",\") + \" €\";\nconst JOURS = [\"dimanche\", \"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\"];\nconst quand = (c) => {\n  const jour = JOURS[new Date(c.debut.slice(0, 10) + \"T12:00:00Z\").getUTCDay()];\n  return `${jour} ${c.debut.slice(8, 10)}/${c.debut.slice(5, 7)}, ${c.debut.slice(11, 16)}-${c.fin.slice(11, 16)}`;\n};\nconst ACTIONS = {\n  repondre_question: \"Répondre à une question\",\n  preparer_devis: \"Préparer un devis\",\n  proposer_creneaux: \"Proposer des créneaux de visite\",\n  refuser: \"Refuser la demande\",\n};\nconst boite = (titre, contenu, couleur = \"#f4f6f8\") =>\n  `<div style=\"background:${couleur};padding:12px 16px;border-radius:6px;margin:12px 0\">` +\n  `<strong>${titre}</strong><div style=\"margin-top:6px\">${contenu}</div></div>`;\n\nlet html = `<h2 style=\"color:#1d4e89\">Demande de ${esc(b.demande.expediteur_nom)}</h2>`;\nhtml += `<p><strong>Objet :</strong> ${esc(b.demande.objet)}<br><strong>De :</strong> ${esc(b.demande.expediteur_email)}</p>`;\nhtml += boite(\"Message du client\", `<div style=\"white-space:pre-wrap\">${esc(b.demande.texte)}</div>`);\nhtml += `<p><strong>Action proposée :</strong> ${ACTIONS[brouillon.action] ?? brouillon.action}<br>`;\nhtml += `<strong>Résumé :</strong> ${esc(brouillon.resume)}</p>`;\n\nif (verif.anomalies.length > 0) {\n  const liste = verif.anomalies.map((a) => `<li>${esc(a.detail)}</li>`).join(\"\");\n  html += boite(\"⚠ Le vérificateur a corrigé ou signalé des points\", `<ul>${liste}</ul>`, \"#fdecea\");\n}\n\nif (r.devis) {\n  const d = r.devis;\n  const lignes = d.lignes\n    .map((l) => `<tr><td>${esc(l.code)}</td><td>${esc(l.libelle)}</td><td align=\"right\">${l.quantite}</td><td align=\"right\">${eur(l.total_ht)}</td></tr>`)\n    .join(\"\");\n  const pdf = d.chemin_pdf ? \"PDF joint à cet e-mail.\" : `⚠ ${esc(d.avertissement_pdf ?? \"PDF non généré\")}`;\n  html += boite(\n    `Devis ${esc(d.id)}`,\n    `<table cellpadding=\"4\" style=\"border-collapse:collapse\">${lignes}</table>` +\n      `<p>Total HT ${eur(d.total_ht)} · Total TTC <strong>${eur(d.total_ttc)}</strong><br>${pdf}</p>`,\n  );\n}\n\nif (r.creneaux.length > 0) {\n  const liste = r.creneaux.map((c) => `<li>${quand(c)}</li>`).join(\"\");\n  html += boite(\"Créneaux proposés (bloqués en option si vous validez)\", `<ul>${liste}</ul>`);\n}\n\nif (verif.sources_retenues.length > 0) {\n  html += `<p style=\"color:#666;font-size:12px\">Sources : ${verif.sources_retenues.map(esc).join(\", \")}</p>`;\n}\n\nhtml += boite(\"Réponse proposée au client\", `<div style=\"white-space:pre-wrap\">${esc(brouillon.reponse_client)}</div>`, \"#eef5ff\");\n\nconst bouton = (texte, url, couleur) =>\n  `<a href=\"${url}\" style=\"display:inline-block;padding:10px 18px;margin-right:12px;background:${couleur};color:white;text-decoration:none;border-radius:6px\">${texte}</a>`;\nhtml += `<p style=\"margin-top:20px\">` +\n  bouton(\"Valider et envoyer au client\", `${N8N}/webhook/valider?id=${b.id}`, \"#2e7d32\") +\n  bouton(\"Refuser\", `${N8N}/webhook/refuser?id=${b.id}`, \"#c62828\") +\n  `</p><p style=\"color:#666;font-size:12px\">Rien n'est envoyé au client sans votre validation.</p>`;\n\nconst alerte = verif.anomalies.length > 0 ? \" ⚠\" : \"\";\nreturn {\n  json: {\n    id: b.id,\n    a_un_pdf: Boolean(r.devis && r.devis.chemin_pdf),\n    sujet: `[À valider]${alerte} ${ACTIONS[brouillon.action] ?? brouillon.action} - ${b.demande.expediteur_nom}`,\n    html,\n  },\n};\n"
+      },
+      "name": "Mise en forme pour l artisan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "n-code-artisan"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "n-if-pdf-artisan-c",
+              "leftValue": "={{ $json.a_un_pdf }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Devis en PDF ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "n-if-pdf-artisan"
+    },
+    {
+      "parameters": {
+        "url": "=http://api:8000/brouillons/{{ $json.id }}/devis.pdf",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "devis"
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "name": "Télécharger le PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        -112
+      ],
+      "id": "n-pdf-artisan"
+    },
+    {
+      "parameters": {
+        "fromEmail": "assistant@plomberie-durand.example",
+        "toEmail": "artisan@plomberie-durand.example",
+        "subject": "={{ $('Mise en forme pour l artisan').item.json.sujet }}",
+        "html": "={{ $('Mise en forme pour l artisan').item.json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "fileAttachments": "devis"
+        }
+      },
+      "name": "E-mail à l'artisan",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "n-email-artisan",
+      "webhookId": "1ca06358-84c6-488d-9cd8-a3535e88ea8d",
+      "credentials": {
+        "smtp": {
+          "id": "mailpitSmtpLocal",
+          "name": "Mailpit (SMTP local)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ id: $('Mise en forme pour l artisan').item.json.id, statut: 'en_attente' }) }}",
+        "options": {}
+      },
+      "name": "Réponse : brouillon envoyé",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        0
+      ],
+      "id": "n-rep-demande"
+    },
+    {
+      "parameters": {
+        "path": "valider",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Lien Valider",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        400
+      ],
+      "webhookId": "wh-valider",
+      "id": "wh-valider"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://api:8000/brouillons/{{ $json.query.id }}/valider",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "name": "API : valider",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        400
+      ],
+      "id": "n-api-valider"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "n-if-valide-c",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 200,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Validé ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        400
+      ],
+      "id": "n-if-valide"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Après validation : l'e-mail au client (préparé par l'API) et la page de confirmation.\nconst b = $json.body;\nconst r = b.resultat;\nconst esc = (t) => String(t ?? \"\").replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");\nconst JOURS = [\"dimanche\", \"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\"];\nconst quand = (c) => {\n  const jour = JOURS[new Date(c.debut.slice(0, 10) + \"T12:00:00Z\").getUTCDay()];\n  return `${jour} ${c.debut.slice(8, 10)}/${c.debut.slice(5, 7)}, ${c.debut.slice(11, 16)}-${c.fin.slice(11, 16)}`;\n};\nconst bloques = r.creneaux.filter((c) => b.creneaux_reserves.includes(c.id)).map(quand);\nconst options = bloques.length > 0\n  ? `<p>Créneaux bloqués en option dans l'agenda : ${bloques.join(\" ; \")}.</p>` : \"\";\nconst alertes = b.alertes.length > 0\n  ? `<p style=\"color:#c62828\">⚠ ${b.alertes.map(esc).join(\"<br>\")}</p>` : \"\";\nreturn {\n  json: {\n    id: b.id,\n    a_un_pdf: Boolean(r.devis && r.devis.chemin_pdf),\n    destinataire: b.email_client.destinataire,\n    objet: b.email_client.objet,\n    texte: b.email_client.texte,\n    page: `<html><body style=\"font-family:sans-serif;max-width:560px;margin:40px auto\">` +\n      `<h2 style=\"color:#2e7d32\">Réponse envoyée</h2>` +\n      `<p>La réponse a été envoyée à ${esc(b.email_client.destinataire)}.</p>${options}${alertes}` +\n      `</body></html>`,\n  },\n};\n"
+      },
+      "name": "Mise en forme pour le client",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        320
+      ],
+      "id": "n-code-client"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "n-if-pdf-client-c",
+              "leftValue": "={{ $json.a_un_pdf }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Devis à joindre ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        320
+      ],
+      "id": "n-if-pdf-client"
+    },
+    {
+      "parameters": {
+        "url": "=http://api:8000/brouillons/{{ $json.id }}/devis.pdf",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "devis"
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "name": "Télécharger le PDF (client)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        208
+      ],
+      "id": "n-pdf-client"
+    },
+    {
+      "parameters": {
+        "fromEmail": "contact@plomberie-durand.example",
+        "toEmail": "={{ $('Mise en forme pour le client').item.json.destinataire }}",
+        "subject": "={{ $('Mise en forme pour le client').item.json.objet }}",
+        "emailFormat": "text",
+        "text": "={{ $('Mise en forme pour le client').item.json.texte }}",
+        "options": {
+          "appendAttribution": false,
+          "fileAttachments": "devis"
+        }
+      },
+      "name": "E-mail au client",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        320
+      ],
+      "id": "n-email-client",
+      "webhookId": "50eb410e-f0b4-41dd-a7d2-4ea495d4e635",
+      "credentials": {
+        "smtp": {
+          "id": "mailpitSmtpLocal",
+          "name": "Mailpit (SMTP local)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $('Mise en forme pour le client').item.json.page }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Page : réponse envoyée",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        320
+      ],
+      "id": "n-rep-valide"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=<html><body style=\"font-family:sans-serif;max-width:560px;margin:40px auto\"><h2 style=\"color:#c62828\">Validation impossible</h2><p>{{ $json.body.detail }}</p></body></html>",
+        "options": {
+          "responseCode": 409,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Page : validation impossible",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        528
+      ],
+      "id": "n-rep-valide-ko"
+    },
+    {
+      "parameters": {
+        "path": "refuser",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Lien Refuser",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        768
+      ],
+      "webhookId": "wh-refuser",
+      "id": "wh-refuser"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://api:8000/brouillons/{{ $json.query.id }}/refuser",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "name": "API : refuser",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        768
+      ],
+      "id": "n-api-refuser"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=<html><body style=\"font-family:sans-serif;max-width:560px;margin:40px auto\"><h2 style=\"color:#c62828\">{{ $json.statusCode === 200 ? 'Brouillon refusé' : 'Refus impossible' }}</h2><p>{{ $json.statusCode === 200 ? \"Rien n'a été envoyé au client.\" : $json.body.detail }}</p></body></html>",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Page : refus",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        768
+      ],
+      "id": "n-rep-refus"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "E-mail du client": {
+      "main": [
+        [
+          {
+            "node": "API : préparer le brouillon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API : préparer le brouillon": {
+      "main": [
+        [
+          {
+            "node": "Mise en forme pour l artisan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mise en forme pour l artisan": {
+      "main": [
+        [
+          {
+            "node": "Devis en PDF ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Devis en PDF ?": {
+      "main": [
+        [
+          {
+            "node": "Télécharger le PDF",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "E-mail à l'artisan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Télécharger le PDF": {
+      "main": [
+        [
+          {
+            "node": "E-mail à l'artisan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E-mail à l'artisan": {
+      "main": [
+        [
+          {
+            "node": "Réponse : brouillon envoyé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lien Valider": {
+      "main": [
+        [
+          {
+            "node": "API : valider",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API : valider": {
+      "main": [
+        [
+          {
+            "node": "Validé ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validé ?": {
+      "main": [
+        [
+          {
+            "node": "Mise en forme pour le client",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Page : validation impossible",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mise en forme pour le client": {
+      "main": [
+        [
+          {
+            "node": "Devis à joindre ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Devis à joindre ?": {
+      "main": [
+        [
+          {
+            "node": "Télécharger le PDF (client)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "E-mail au client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Télécharger le PDF (client)": {
+      "main": [
+        [
+          {
+            "node": "E-mail au client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E-mail au client": {
+      "main": [
+        [
+          {
+            "node": "Page : réponse envoyée",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lien Refuser": {
+      "main": [
+        [
+          {
+            "node": "API : refuser",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API : refuser": {
+      "main": [
+        [
+          {
+            "node": "Page : refus",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timezone": "Europe/Paris"
+  },
+  "versionId": "233ac884-65da-47a0-b208-5f2de02655bc",
+  "nodeGroups": [],
+  "id": "assistantArtisan",
+  "tags": []
+}

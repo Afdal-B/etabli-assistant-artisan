@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+npm-debug.log*
+
+# Données générées à l'exécution
+data/agenda.sqlite
+data/brouillons.sqlite
+data/devis/
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
+.playwright-mcp/
