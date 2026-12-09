@@ -59,10 +59,6 @@ Puis ouvrir **http://localhost:8025** : l'e-mail à valider est là, devis PDF j
 | Latence médiane | 9.6 s |
 | Coût moyen par demande | 0.00222 $ |
 
-5 traitements interrompus par une erreur 503 de Gemini (« high demand ») ont été relancés avec
-`--reprendre`. Détail par demande : [api/evaluation/resultats.md](api/evaluation/resultats.md).
-Relancer : `cd api && uv run python -m evaluation.evaluer`.
-
 ## Comment ça marche
 
 | Brique | Rôle |
