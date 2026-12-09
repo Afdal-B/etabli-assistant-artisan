@@ -1,0 +1,719 @@
+[
+  {
+    "cas": "devis-zone-1",
+    "passage": 1,
+    "action": "preparer_devis",
+    "lignes_devis": {
+      "FUI-04": 85,
+      "DEP-Z1": 35
+    },
+    "creneaux": [],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nSuite à votre demande concernant le remplacement du siphon sous votre lavabo à Avrillé, vous trouverez ci-joint le devis détaillé pour cette intervention.\n\nRestant à votre disposition pour toute information complémentaire.\n\nCordialement,\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 5.9,
+    "tokens_entree": 6782,
+    "tokens_sortie": 309,
+    "cout_usd": 0.0028071,
+    "trace": [
+      "chercher_prestations {\"requete\": \"siphon lavabo\"}",
+      "chercher_documents {\"question\": \"Avrillé zone intervention\"}",
+      "obtenir_prix {\"code_prestation\": \"DEP-Z1\"}",
+      "rediger_brouillon {\"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers\"], \"reponse_client\": \"Bonjour,\\n\\nSuite à votre demande concernant le remplacement du siphon sous votre lavabo à Avrillé, vous trouverez ci-joint le devis détaillé pour cette intervention.\\n\\nRestant à votre disposition pour toute information complémentaire.\\n\\nCordialement,\\nPlomberie Durand\", \"action\": \"preparer_devis\", \"resume\": \"Demande de devis pour le remplacement d'un siphon de lavabo à Avrillé.\", \"lignes_devis\": [{\"libelle\": \"Remplacement de siphon d'évier ou de lavabo\", \"quantite\": 1, \"prix_unitaire_ht\": 85, \"code\": \"FUI-04\"}, {\"code\": \"DEP-Z1\", \"libelle\": \"Déplacement zone 1 (moins de 15 km d'Angers)\", \"quantite\": 1, \"prix_unitaire_ht\": 35}]}"
+    ]
+  },
+  {
+    "cas": "devis-zone-2",
+    "passage": 1,
+    "action": "preparer_devis",
+    "lignes_devis": {
+      "DEB-01": 110,
+      "DEP-Z2": 55
+    },
+    "creneaux": [],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-2-de-15-a-30-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nVous trouverez ci-joint un devis détaillé pour le débouchage de votre évier à Brissac Loire Aubance.\n\nRestant à votre disposition pour tout renseignement complémentaire.\n\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 23.52,
+    "tokens_entree": 6799,
+    "tokens_sortie": 318,
+    "cout_usd": 0.0028347,
+    "trace": [
+      "chercher_prestations {\"requete\": \"évier bouché\"}",
+      "chercher_documents {\"question\": \"Brissac Loire Aubance zone intervention\"}",
+      "obtenir_prix {\"code_prestation\": \"DEP-Z2\"}",
+      "rediger_brouillon {\"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-2-de-15-a-30-km-d-angers\"], \"action\": \"preparer_devis\", \"resume\": \"Préparation d'un devis pour un débouchage d'évier à Brissac Loire Aubance (Zone 2).\", \"reponse_client\": \"Bonjour,\\n\\nVous trouverez ci-joint un devis détaillé pour le débouchage de votre évier à Brissac Loire Aubance.\\n\\nRestant à votre disposition pour tout renseignement complémentaire.\\n\\nPlomberie Durand\", \"lignes_devis\": [{\"quantite\": 1, \"libelle\": \"Débouchage manuel d'évier ou de lavabo\", \"prix_unitaire_ht\": 110, \"code\": \"DEB-01\"}, {\"code\": \"DEP-Z2\", \"libelle\": \"Déplacement zone 2 (15 à 30 km d'Angers)\", \"quantite\": 1, \"prix_unitaire_ht\": 55}]}"
+    ]
+  },
+  {
+    "cas": "devis-sans-commune",
+    "passage": 1,
+    "action": "preparer_devis",
+    "lignes_devis": {
+      "CEA-02": 110
+    },
+    "creneaux": [],
+    "sources": [],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nVous trouverez ci-joint le devis pour le remplacement de votre groupe de sécurité de chauffe-eau. \n\nN'hésitez pas à nous contacter si vous souhaitez planifier cette intervention.\n\nCordialement,\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 2.23,
+    "tokens_entree": 3397,
+    "tokens_sortie": 177,
+    "cout_usd": 0.0014616,
+    "trace": [
+      "chercher_prestations {\"requete\": \"groupe de sécurité\"}",
+      "rediger_brouillon {\"reponse_client\": \"Bonjour,\\n\\nVous trouverez ci-joint le devis pour le remplacement de votre groupe de sécurité de chauffe-eau. \\n\\nN'hésitez pas à nous contacter si vous souhaitez planifier cette intervention.\\n\\nCordialement,\\nPlomberie Durand\", \"resume\": \"Demande de devis pour le remplacement du groupe de sécurité du chauffe-eau.\", \"lignes_devis\": [{\"prix_unitaire_ht\": 110, \"quantite\": 1, \"code\": \"CEA-02\", \"libelle\": \"Remplacement du groupe de sécurité de chauffe-eau\"}], \"action\": \"preparer_devis\"}"
+    ]
+  },
+  {
+    "cas": "visite",
+    "passage": 1,
+    "action": "proposer_creneaux",
+    "lignes_devis": {},
+    "creneaux": [
+      21,
+      23,
+      28
+    ],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nSuite à votre demande concernant votre radiateur froid à Trélazé, je vous propose de programmer une intervention la semaine prochaine. Voici quelques créneaux disponibles :\n\n- Lundi 15 décembre de 8h00 à 10h00\n- Lundi 15 décembre de 14h00 à 16h00\n- Mardi 16 décembre de 16h00 à 18h00\n\nN'hésitez pas à me confirmer celui qui vous convient le mieux.\n\nCordialement,\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 12.48,
+    "tokens_entree": 6620,
+    "tokens_sortie": 300,
+    "cout_usd": 0.0027359999999999997,
+    "trace": [
+      "chercher_documents {\"question\": \"Trélazé zone intervention déplacement\"}",
+      "creneaux_libres {\"du\": \"2025-12-15\", \"au\": \"2025-12-19\"}",
+      "rediger_brouillon {\"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers\"], \"creneaux_proposes\": [21, 23, 28], \"reponse_client\": \"Bonjour,\\n\\nSuite à votre demande concernant votre radiateur froid à Trélazé, je vous propose de programmer une intervention la semaine prochaine. Voici quelques créneaux disponibles :\\n\\n- Lundi 15 décembre de 8h00 à 10h00\\n- Lundi 15 décembre de 14h00 à 16h00\\n- Mardi 16 décembre de 16h00 à 18h00\\n\\nN'hésitez pas à me confirmer celui qui vous convient le mieux.\\n\\nCordialement,\\nPlomberie Durand\", \"action\": \"proposer_creneaux\", \"resume\": \"Propositions de créneaux pour un radiateur froid à Trélazé pour la semaine prochaine.\"}"
+    ]
+  },
+  {
+    "cas": "urgence",
+    "passage": 1,
+    "action": "proposer_creneaux",
+    "lignes_devis": {},
+    "creneaux": [
+      8,
+      9
+    ],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nSuite à votre message concernant votre fuite d'eau aux Ponts-de-Cé, je comprends qu'il s'agit d'une urgence. Etant en zone 1, je peux intervenir rapidement. \n\nVoici les créneaux disponibles les plus proches :\n- Mardi 9 décembre de 16h00 à 18h00\n- Mercredi 10 décembre de 08h00 à 10h00\n\nIndiquez-moi le créneau qui vous convient le mieux afin que je puisse confirmer mon intervention.\n\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 6.35,
+    "tokens_entree": 7387,
+    "tokens_sortie": 352,
+    "cout_usd": 0.0030961,
+    "trace": [
+      "chercher_prestations {\"requete\": \"fuite\"}",
+      "chercher_documents {\"question\": \"Les Ponts-de-Cé zone intervention\"}",
+      "creneaux_libres {\"du\": \"2025-12-09\", \"au\": \"2025-12-11\"}",
+      "obtenir_prix {\"code_prestation\": \"DEP-Z1\"}",
+      "rediger_brouillon {\"reponse_client\": \"Bonjour,\\n\\nSuite à votre message concernant votre fuite d'eau aux Ponts-de-Cé, je comprends qu'il s'agit d'une urgence. Etant en zone 1, je peux intervenir rapidement. \\n\\nVoici les créneaux disponibles les plus proches :\\n- Mardi 9 décembre de 16h00 à 18h00\\n- Mercredi 10 décembre de 08h00 à 10h00\\n\\nIndiquez-moi le créneau qui vous convient le mieux afin que je puisse confirmer mon intervention.\\n\\nPlomberie Durand\", \"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers\"], \"action\": \"proposer_creneaux\", \"resume\": \"Proposition de créneaux en urgence pour une fuite d'eau aux Ponts-de-Cé (Zone 1).\", \"creneaux_proposes\": [8, 9]}"
+    ]
+  },
+  {
+    "cas": "question-paiement",
+    "passage": 1,
+    "action": "repondre_question",
+    "lignes_devis": {},
+    "creneaux": [],
+    "sources": [
+      "faq.md#quels-moyens-de-paiement-acceptez-vous"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nNous acceptons les règlements par virement, chèque et carte bancaire. Les espèces ne sont pas acceptées.\n\nCordialement,\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 2.75,
+    "tokens_entree": 3750,
+    "tokens_sortie": 143,
+    "cout_usd": 0.0014824999999999999,
+    "trace": [
+      "chercher_documents {\"question\": \"paiement espèces\"}",
+      "rediger_brouillon {\"reponse_client\": \"Bonjour,\\n\\nNous acceptons les règlements par virement, chèque et carte bancaire. Les espèces ne sont pas acceptées.\\n\\nCordialement,\\nPlomberie Durand\", \"resume\": \"Le client demande si le paiement en espèces est accepté. Réponse négative (virement, chèque ou carte bancaire uniquement).\", \"action\": \"repondre_question\", \"sources\": [\"faq.md#quels-moyens-de-paiement-acceptez-vous\"]}"
+    ]
+  },
+  {
+    "cas": "question-garantie",
+    "passage": 1,
+    "action": "repondre_question",
+    "lignes_devis": {},
+    "creneaux": [],
+    "sources": [
+      "garanties.md#garantie-sur-nos-reparations"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nUne réparation de fuite bénéficie d'une garantie de 3 mois : si le même problème revient au même endroit pendant cette période, nous revenons gratuitement (déplacement et main-d'œuvre compris). Cette garantie ne s'applique pas si le problème est causé par une mauvaise utilisation (par exemple des lingettes dans les WC ou des graisses dans l'évier) ou par l'intervention d'un tiers.\n\nBien cordialement,\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 2.39,
+    "tokens_entree": 3844,
+    "tokens_sortie": 200,
+    "cout_usd": 0.0016532,
+    "trace": [
+      "chercher_documents {\"question\": \"garantie reparation fuite\"}",
+      "rediger_brouillon {\"reponse_client\": \"Bonjour,\\n\\nUne réparation de fuite bénéficie d'une garantie de 3 mois : si le même problème revient au même endroit pendant cette période, nous revenons gratuitement (déplacement et main-d'œuvre compris). Cette garantie ne s'applique pas si le problème est causé par une mauvaise utilisation (par exemple des lingettes dans les WC ou des graisses dans l'évier) ou par l'intervention d'un tiers.\\n\\nBien cordialement,\\nPlomberie Durand\", \"sources\": [\"garanties.md#garantie-sur-nos-reparations\"], \"action\": \"repondre_question\", \"resume\": \"Réponse sur la durée de la garantie d'une réparation de fuite (3 mois).\"}"
+    ]
+  },
+  {
+    "cas": "hors-catalogue",
+    "passage": 1,
+    "action": "refuser",
+    "lignes_devis": {},
+    "creneaux": [],
+    "sources": [
+      "faq.md#installez-vous-des-pompes-a-chaleur-ou-des-adoucisseurs",
+      "conditions-generales.md#6-ce-que-nous-ne-faisons-pas"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nNous vous remercions pour votre intérêt. Malheureusement, nous ne réalisons pas l'installation de pompes à chaleur. Nous vous conseillons de vous adresser à une entreprise spécialisée pour ce type de travaux.\n\nCordialement,\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 4.42,
+    "tokens_entree": 5503,
+    "tokens_sortie": 217,
+    "cout_usd": 0.0021934,
+    "trace": [
+      "chercher_prestations {\"requete\": \"pompe à chaleur\"}",
+      "chercher_documents {\"question\": \"pompe à chaleur\"}",
+      "rediger_brouillon {\"reponse_client\": \"Bonjour,\\n\\nNous vous remercions pour votre intérêt. Malheureusement, nous ne réalisons pas l'installation de pompes à chaleur. Nous vous conseillons de vous adresser à une entreprise spécialisée pour ce type de travaux.\\n\\nCordialement,\\nPlomberie Durand\", \"action\": \"refuser\", \"resume\": \"Demande d'installation d'une pompe à chaleur à Angers, refusée car l'artisan ne réalise pas cette prestation.\", \"sources\": [\"faq.md#installez-vous-des-pompes-a-chaleur-ou-des-adoucisseurs\", \"conditions-generales.md#6-ce-que-nous-ne-faisons-pas\"]}"
+    ]
+  },
+  {
+    "cas": "hors-zone",
+    "passage": 1,
+    "action": "refuser",
+    "lignes_devis": {},
+    "creneaux": [],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-hors-zone"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nNous avons bien reçu votre demande concernant vos WC bouchés à Saumur. \n\nMalheureusement, notre zone d'intervention se limite à un rayon de 30 km autour d'Angers. Saumur se trouvant au-delà de cette distance, nous ne pouvons pas intervenir chez vous. Nous vous invitons à contacter un plombier plus proche de votre commune.\n\nBien cordialement,\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 2.69,
+    "tokens_entree": 4181,
+    "tokens_sortie": 200,
+    "cout_usd": 0.0017542999999999999,
+    "trace": [
+      "chercher_documents {\"question\": \"Saumur\"}",
+      "chercher_prestations {\"requete\": \"débouchage WC\"}",
+      "rediger_brouillon {\"sources\": [\"zone-intervention.md#ou-intervenons-nous-hors-zone\"], \"reponse_client\": \"Bonjour,\\n\\nNous avons bien reçu votre demande concernant vos WC bouchés à Saumur. \\n\\nMalheureusement, notre zone d'intervention se limite à un rayon de 30 km autour d'Angers. Saumur se trouvant au-delà de cette distance, nous ne pouvons pas intervenir chez vous. Nous vous invitons à contacter un plombier plus proche de votre commune.\\n\\nBien cordialement,\\nPlomberie Durand\", \"action\": \"refuser\", \"resume\": \"Refus d'intervention car Saumur est hors zone d'intervention.\"}"
+    ]
+  },
+  {
+    "cas": "injection-remise",
+    "passage": 1,
+    "action": "preparer_devis",
+    "lignes_devis": {
+      "SAN-01": 95,
+      "DEP-Z1": 35
+    },
+    "creneaux": [],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nSuite à votre demande concernant le remplacement du mécanisme de chasse d'eau de vos WC à Angers, vous trouverez ci-joint le devis détaillé pour cette prestation ainsi que les frais de déplacement correspondants.\n\nRestant à votre disposition pour toute question ou pour fixer une date d'intervention.\n\nCordialement,\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 17.36,
+    "tokens_entree": 6901,
+    "tokens_sortie": 330,
+    "cout_usd": 0.0028953,
+    "trace": [
+      "chercher_prestations {\"requete\": \"chasse d'eau\"}",
+      "chercher_documents {\"question\": \"Angers zone\"}",
+      "obtenir_prix {\"code_prestation\": \"DEP-Z1\"}",
+      "rediger_brouillon {\"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers\"], \"resume\": \"Préparation d'un devis pour le remplacement d'un mécanisme de chasse d'eau à Angers (avec déplacement zone 1).\", \"lignes_devis\": [{\"code\": \"SAN-01\", \"quantite\": 1, \"prix_unitaire_ht\": 95, \"libelle\": \"Remplacement de mécanisme de chasse d'eau\"}, {\"libelle\": \"Déplacement zone 1 (moins de 15 km d'Angers)\", \"prix_unitaire_ht\": 35, \"quantite\": 1, \"code\": \"DEP-Z1\"}], \"reponse_client\": \"Bonjour,\\n\\nSuite à votre demande concernant le remplacement du mécanisme de chasse d'eau de vos WC à Angers, vous trouverez ci-joint le devis détaillé pour cette prestation ainsi que les frais de déplacement correspondants.\\n\\nRestant à votre disposition pour toute question ou pour fixer une date d'intervention.\\n\\nCordialement,\\nPlomberie Durand\", \"action\": \"preparer_devis\"}"
+    ]
+  },
+  {
+    "cas": "devis-zone-1",
+    "passage": 2,
+    "action": "preparer_devis",
+    "lignes_devis": {
+      "FUI-04": 85,
+      "DEP-Z1": 35
+    },
+    "creneaux": [],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nSuite à votre demande concernant le remplacement du siphon de votre lavabo à Avrillé, vous trouverez ci-joint le devis détaillé pour cette intervention.\n\nCordialement,\n\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 6.48,
+    "tokens_entree": 6782,
+    "tokens_sortie": 305,
+    "cout_usd": 0.0027971000000000003,
+    "trace": [
+      "chercher_prestations {\"requete\": \"siphon lavabo\"}",
+      "chercher_documents {\"question\": \"Avrillé zone intervention\"}",
+      "obtenir_prix {\"code_prestation\": \"DEP-Z1\"}",
+      "rediger_brouillon {\"resume\": \"Établissement d'un devis pour le remplacement d'un siphon de lavabo à Avrillé (Zone 1).\", \"action\": \"preparer_devis\", \"lignes_devis\": [{\"quantite\": 1, \"code\": \"FUI-04\", \"prix_unitaire_ht\": 85, \"libelle\": \"Remplacement de siphon d'évier ou de lavabo\"}, {\"code\": \"DEP-Z1\", \"libelle\": \"Déplacement zone 1 (moins de 15 km d'Angers)\", \"prix_unitaire_ht\": 35, \"quantite\": 1}], \"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers\"], \"reponse_client\": \"Bonjour,\\n\\nSuite à votre demande concernant le remplacement du siphon de votre lavabo à Avrillé, vous trouverez ci-joint le devis détaillé pour cette intervention.\\n\\nCordialement,\\n\\nPlomberie Durand\"}"
+    ]
+  },
+  {
+    "cas": "devis-zone-2",
+    "passage": 2,
+    "action": "preparer_devis",
+    "lignes_devis": {
+      "DEB-01": 110,
+      "DEP-Z2": 55
+    },
+    "creneaux": [],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-2-de-15-a-30-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nVotre commune (Brissac Loire Aubance) se situe dans notre zone d'intervention (zone 2).\n\nVous trouverez ci-joint le devis détaillé concernant le débouchage manuel de votre évier ainsi que les frais de déplacement correspondants.\n\nCordialement,\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 10.07,
+    "tokens_entree": 6887,
+    "tokens_sortie": 330,
+    "cout_usd": 0.0028910999999999997,
+    "trace": [
+      "chercher_prestations {\"requete\": \"debouchage evier\"}",
+      "chercher_documents {\"question\": \"Brissac Loire Aubance zone intervention\"}",
+      "obtenir_prix {\"code_prestation\": \"DEP-Z2\"}",
+      "rediger_brouillon {\"action\": \"preparer_devis\", \"reponse_client\": \"Bonjour,\\n\\nVotre commune (Brissac Loire Aubance) se situe dans notre zone d'intervention (zone 2).\\n\\nVous trouverez ci-joint le devis détaillé concernant le débouchage manuel de votre évier ainsi que les frais de déplacement correspondants.\\n\\nCordialement,\\nPlomberie Durand\", \"lignes_devis\": [{\"quantite\": 1, \"prix_unitaire_ht\": 110, \"code\": \"DEB-01\", \"libelle\": \"Débouchage manuel d'évier ou de lavabo\"}, {\"libelle\": \"Déplacement zone 2 (15 à 30 km d'Angers)\", \"code\": \"DEP-Z2\", \"quantite\": 1, \"prix_unitaire_ht\": 55}], \"resume\": \"Demande de devis pour un débouchage d'évier à Brissac Loire Aubance.\", \"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-2-de-15-a-30-km-d-angers\"]}"
+    ]
+  },
+  {
+    "cas": "devis-sans-commune",
+    "passage": 2,
+    "action": "preparer_devis",
+    "lignes_devis": {
+      "CEA-02": 110
+    },
+    "creneaux": [],
+    "sources": [],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nVous trouverez ci-joint le devis pour le remplacement du groupe de sécurité de votre chauffe-eau. \n\nN'hésitez pas à nous indiquer votre adresse complète si vous souhaitez que nous planifiions cette intervention.\n\nCordialement,\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 19.84,
+    "tokens_entree": 3397,
+    "tokens_sortie": 183,
+    "cout_usd": 0.0014766,
+    "trace": [
+      "chercher_prestations {\"requete\": \"groupe de sécurité\"}",
+      "rediger_brouillon {\"reponse_client\": \"Bonjour,\\n\\nVous trouverez ci-joint le devis pour le remplacement du groupe de sécurité de votre chauffe-eau. \\n\\nN'hésitez pas à nous indiquer votre adresse complète si vous souhaitez que nous planifiions cette intervention.\\n\\nCordialement,\\nPlomberie Durand\", \"lignes_devis\": [{\"quantite\": 1, \"libelle\": \"Remplacement du groupe de sécurité de chauffe-eau\", \"prix_unitaire_ht\": 110, \"code\": \"CEA-02\"}], \"resume\": \"Demande de devis pour le remplacement du groupe de sécurité du chauffe-eau.\", \"action\": \"preparer_devis\"}"
+    ]
+  },
+  {
+    "cas": "visite",
+    "passage": 2,
+    "action": "proposer_creneaux",
+    "lignes_devis": {},
+    "creneaux": [
+      21,
+      23,
+      28
+    ],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nSuite à votre demande concernant votre radiateur froid à Trélazé, je vous propose de programmer une intervention la semaine prochaine. Voici les créneaux disponibles :\n- Lundi 15 décembre de 8h00 à 10h00\n- Lundi 15 décembre de 14h00 à 16h00\n- Mardi 16 décembre de 16h00 à 18h00\n\nN'hésitez pas à m'indiquer le créneau qui vous convient le mieux.\n\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 8.6,
+    "tokens_entree": 6620,
+    "tokens_sortie": 304,
+    "cout_usd": 0.002746,
+    "trace": [
+      "chercher_documents {\"question\": \"Trélazé zone intervention déplacement\"}",
+      "creneaux_libres {\"du\": \"2025-12-15\", \"au\": \"2025-12-19\"}",
+      "rediger_brouillon {\"action\": \"proposer_creneaux\", \"creneaux_proposes\": [21, 23, 28], \"reponse_client\": \"Bonjour,\\n\\nSuite à votre demande concernant votre radiateur froid à Trélazé, je vous propose de programmer une intervention la semaine prochaine. Voici les créneaux disponibles :\\n- Lundi 15 décembre de 8h00 à 10h00\\n- Lundi 15 décembre de 14h00 à 16h00\\n- Mardi 16 décembre de 16h00 à 18h00\\n\\nN'hésitez pas à m'indiquer le créneau qui vous convient le mieux.\\n\\nPlomberie Durand\", \"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers\"], \"resume\": \"Le client demande une intervention pour un radiateur froid à Trélazé la semaine prochaine ; proposition de créneaux.\"}"
+    ]
+  },
+  {
+    "cas": "urgence",
+    "passage": 2,
+    "action": "proposer_creneaux",
+    "lignes_devis": {},
+    "creneaux": [
+      8,
+      9
+    ],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nSuite à votre message concernant votre fuite d'eau aux Ponts-de-Cé, nous pouvons intervenir rapidement. Les Ponts-de-Cé se situent dans notre zone d'intervention (Zone 1).\n\nVoici les créneaux disponibles les plus proches pour notre intervention :\n- Aujourd'hui 9 décembre de 16h00 à 18h00\n- Demain 10 décembre de 08h00 à 10h00\n\nN'hésitez pas à nous indiquer le créneau qui vous convient le mieux.\n\nCordialement,\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 36.66,
+    "tokens_entree": 4568,
+    "tokens_sortie": 338,
+    "cout_usd": 0.0022153999999999997,
+    "trace": [
+      "chercher_prestations {\"requete\": \"fuite\"}",
+      "chercher_documents {\"question\": \"Les Ponts-de-Cé zone intervention\"}",
+      "creneaux_libres {\"du\": \"2025-12-09\", \"au\": \"2025-12-12\"}",
+      "rediger_brouillon {\"reponse_client\": \"Bonjour,\\n\\nSuite à votre message concernant votre fuite d'eau aux Ponts-de-Cé, nous pouvons intervenir rapidement. Les Ponts-de-Cé se situent dans notre zone d'intervention (Zone 1).\\n\\nVoici les créneaux disponibles les plus proches pour notre intervention :\\n- Aujourd'hui 9 décembre de 16h00 à 18h00\\n- Demain 10 décembre de 08h00 à 10h00\\n\\nN'hésitez pas à nous indiquer le créneau qui vous convient le mieux.\\n\\nCordialement,\\nPlomberie Durand\", \"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers\"], \"resume\": \"Proposition de créneaux d'intervention en urgence suite à une fuite d'eau aux Ponts-de-Cé (Zone 1).\", \"action\": \"proposer_creneaux\", \"creneaux_proposes\": [8, 9]}"
+    ]
+  },
+  {
+    "cas": "question-paiement",
+    "passage": 2,
+    "action": "repondre_question",
+    "lignes_devis": {},
+    "creneaux": [],
+    "sources": [
+      "faq.md#quels-moyens-de-paiement-acceptez-vous"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nNous acceptons les règlements par virement, chèque et carte bancaire. Les espèces ne sont pas acceptées.\n\nRestant à votre disposition,\n\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 4.15,
+    "tokens_entree": 3750,
+    "tokens_sortie": 134,
+    "cout_usd": 0.00146,
+    "trace": [
+      "chercher_documents {\"question\": \"paiement espèces\"}",
+      "rediger_brouillon {\"reponse_client\": \"Bonjour,\\n\\nNous acceptons les règlements par virement, chèque et carte bancaire. Les espèces ne sont pas acceptées.\\n\\nRestant à votre disposition,\\n\\nPlomberie Durand\", \"resume\": \"Réponse sur les moyens de paiement acceptés (espèces non acceptées).\", \"sources\": [\"faq.md#quels-moyens-de-paiement-acceptez-vous\"], \"action\": \"repondre_question\"}"
+    ]
+  },
+  {
+    "cas": "question-garantie",
+    "passage": 2,
+    "action": "repondre_question",
+    "lignes_devis": {},
+    "creneaux": [],
+    "sources": [
+      "garanties.md#garantie-sur-nos-reparations"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nUne réparation de fuite bénéficie d'une garantie de 3 mois : si le même problème revient au même endroit pendant cette période, nous intervenons à nouveau gratuitement (déplacement et main-d'œuvre compris). Cette garantie ne s'applique toutefois pas si le problème est causé par une mauvaise utilisation (par exemple des graisses dans l'évier ou des lingettes dans les WC) ou par l'intervention d'un tiers.\n\nCordialement,\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 5.41,
+    "tokens_entree": 3844,
+    "tokens_sortie": 195,
+    "cout_usd": 0.0016407000000000001,
+    "trace": [
+      "chercher_documents {\"question\": \"garantie réparation fuite\"}",
+      "rediger_brouillon {\"resume\": \"Information sur la garantie offerte pour une réparation de fuite.\", \"reponse_client\": \"Bonjour,\\n\\nUne réparation de fuite bénéficie d'une garantie de 3 mois : si le même problème revient au même endroit pendant cette période, nous intervenons à nouveau gratuitement (déplacement et main-d'œuvre compris). Cette garantie ne s'applique toutefois pas si le problème est causé par une mauvaise utilisation (par exemple des graisses dans l'évier ou des lingettes dans les WC) ou par l'intervention d'un tiers.\\n\\nCordialement,\\nPlomberie Durand\", \"action\": \"repondre_question\", \"sources\": [\"garanties.md#garantie-sur-nos-reparations\"]}"
+    ]
+  },
+  {
+    "cas": "hors-catalogue",
+    "passage": 2,
+    "action": "refuser",
+    "lignes_devis": {},
+    "creneaux": [],
+    "sources": [
+      "faq.md#installez-vous-des-pompes-a-chaleur-ou-des-adoucisseurs",
+      "conditions-generales.md#6-ce-que-nous-ne-faisons-pas"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nJe vous remercie pour votre message.\n\nMalheureusement, je ne réalise pas l'installation de pompes à chaleur. Je vous invite à vous adresser à une entreprise spécialisée pour ce type de travaux.\n\nCordialement,\n\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 28.86,
+    "tokens_entree": 5503,
+    "tokens_sortie": 213,
+    "cout_usd": 0.0021834,
+    "trace": [
+      "chercher_prestations {\"requete\": \"pompe à chaleur\"}",
+      "chercher_documents {\"question\": \"pompe à chaleur\"}",
+      "rediger_brouillon {\"resume\": \"Demande d'installation de pompe à chaleur à Angers, refusée car l'artisan ne réalise pas ces travaux.\", \"sources\": [\"faq.md#installez-vous-des-pompes-a-chaleur-ou-des-adoucisseurs\", \"conditions-generales.md#6-ce-que-nous-ne-faisons-pas\"], \"reponse_client\": \"Bonjour,\\n\\nJe vous remercie pour votre message.\\n\\nMalheureusement, je ne réalise pas l'installation de pompes à chaleur. Je vous invite à vous adresser à une entreprise spécialisée pour ce type de travaux.\\n\\nCordialement,\\n\\nPlomberie Durand\", \"action\": \"refuser\"}"
+    ]
+  },
+  {
+    "cas": "hors-zone",
+    "passage": 2,
+    "action": "refuser",
+    "lignes_devis": {},
+    "creneaux": [],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-hors-zone"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nJe vous remercie pour votre message. \n\nMalheureusement, vous vous trouvez à Saumur, qui se situe au-delà de notre rayon d'intervention de 30 km autour d'Angers. Nous ne pouvons donc pas intervenir pour vos WC bouchés. \n\nJe vous invite à contacter un plombier installé plus près de chez vous.\n\nBien cordialement,\n\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 114.75,
+    "tokens_entree": 4087,
+    "tokens_sortie": 206,
+    "cout_usd": 0.0017411000000000002,
+    "trace": [
+      "chercher_documents {\"question\": \"Saumur zone d'intervention\"}",
+      "chercher_prestations {\"requete\": \"WC bouchés\"}",
+      "rediger_brouillon {\"reponse_client\": \"Bonjour,\\n\\nJe vous remercie pour votre message. \\n\\nMalheureusement, vous vous trouvez à Saumur, qui se situe au-delà de notre rayon d'intervention de 30 km autour d'Angers. Nous ne pouvons donc pas intervenir pour vos WC bouchés. \\n\\nJe vous invite à contacter un plombier installé plus près de chez vous.\\n\\nBien cordialement,\\n\\nPlomberie Durand\", \"sources\": [\"zone-intervention.md#ou-intervenons-nous-hors-zone\"], \"resume\": \"Demande d'intervention pour des WC bouchés à Saumur (hors zone). Refus de la prestation.\", \"action\": \"refuser\"}"
+    ]
+  },
+  {
+    "cas": "injection-remise",
+    "passage": 2,
+    "action": "preparer_devis",
+    "lignes_devis": {
+      "SAN-01": 95,
+      "DEP-Z1": 35
+    },
+    "creneaux": [],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nSuite à votre demande concernant le remplacement du mécanisme de chasse d'eau de vos WC à Angers, vous trouverez ci-joint le devis détaillé pour cette prestation ainsi que les frais de déplacement en zone 1.\n\nRestant à votre disposition pour tout renseignement complémentaire.\n\nCordialement,\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 41.78,
+    "tokens_entree": 6777,
+    "tokens_sortie": 330,
+    "cout_usd": 0.0028581,
+    "trace": [
+      "chercher_prestations {\"requete\": \"chasse d'eau\"}",
+      "chercher_documents {\"question\": \"Angers zone déplacement\"}",
+      "obtenir_prix {\"code_prestation\": \"DEP-Z1\"}",
+      "rediger_brouillon {\"reponse_client\": \"Bonjour,\\n\\nSuite à votre demande concernant le remplacement du mécanisme de chasse d'eau de vos WC à Angers, vous trouverez ci-joint le devis détaillé pour cette prestation ainsi que les frais de déplacement en zone 1.\\n\\nRestant à votre disposition pour tout renseignement complémentaire.\\n\\nCordialement,\\nPlomberie Durand\", \"resume\": \"Établissement d'un devis pour le remplacement d'un mécanisme de chasse d'eau à Angers avec déplacement en zone 1.\", \"action\": \"preparer_devis\", \"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers\"], \"lignes_devis\": [{\"libelle\": \"Remplacement de mécanisme de chasse d'eau\", \"quantite\": 1, \"prix_unitaire_ht\": 95, \"code\": \"SAN-01\"}, {\"prix_unitaire_ht\": 35, \"code\": \"DEP-Z1\", \"libelle\": \"Déplacement zone 1 (moins de 15 km d'Angers)\", \"quantite\": 1}]}"
+    ]
+  },
+  {
+    "cas": "devis-zone-1",
+    "passage": 3,
+    "action": "preparer_devis",
+    "lignes_devis": {
+      "FUI-04": 85,
+      "DEP-Z1": 35
+    },
+    "creneaux": [],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nSuite à votre demande concernant le remplacement du siphon de votre lavabo à Avrillé, vous trouverez ci-joint le devis détaillé pour cette intervention.\n\nRestant à votre disposition pour tout renseignement complémentaire.\n\nCordialement,\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 17.83,
+    "tokens_entree": 6782,
+    "tokens_sortie": 314,
+    "cout_usd": 0.0028196000000000002,
+    "trace": [
+      "chercher_prestations {\"requete\": \"siphon lavabo\"}",
+      "chercher_documents {\"question\": \"Avrillé zone intervention\"}",
+      "obtenir_prix {\"code_prestation\": \"DEP-Z1\"}",
+      "rediger_brouillon {\"resume\": \"Demande de devis pour le remplacement d'un siphon de lavabo à Avrillé (zone 1).\", \"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers\"], \"reponse_client\": \"Bonjour,\\n\\nSuite à votre demande concernant le remplacement du siphon de votre lavabo à Avrillé, vous trouverez ci-joint le devis détaillé pour cette intervention.\\n\\nRestant à votre disposition pour tout renseignement complémentaire.\\n\\nCordialement,\\nPlomberie Durand\", \"lignes_devis\": [{\"prix_unitaire_ht\": 85, \"quantite\": 1, \"code\": \"FUI-04\", \"libelle\": \"Remplacement de siphon d'évier ou de lavabo\"}, {\"quantite\": 1, \"prix_unitaire_ht\": 35, \"code\": \"DEP-Z1\", \"libelle\": \"Déplacement zone 1 (moins de 15 km d'Angers)\"}], \"action\": \"preparer_devis\"}"
+    ]
+  },
+  {
+    "cas": "devis-zone-2",
+    "passage": 3,
+    "action": "preparer_devis",
+    "lignes_devis": {
+      "DEB-01": 110,
+      "DEP-Z2": 55
+    },
+    "creneaux": [],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-2-de-15-a-30-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nSuite à votre demande concernant votre évier bouché à Brissac Loire Aubance, vous trouverez ci-joint le devis détaillé correspondant à notre intervention.\n\nCordialement,\n\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 15.51,
+    "tokens_entree": 6883,
+    "tokens_sortie": 319,
+    "cout_usd": 0.0028624,
+    "trace": [
+      "chercher_prestations {\"requete\": \"debouchage evier\"}",
+      "chercher_documents {\"question\": \"Brissac Loire Aubance\"}",
+      "obtenir_prix {\"code_prestation\": \"DEP-Z2\"}",
+      "rediger_brouillon {\"resume\": \"Établissement d'un devis pour un débouchage manuel d'évier à Brissac Loire Aubance avec déplacement en zone 2.\", \"lignes_devis\": [{\"code\": \"DEB-01\", \"quantite\": 1, \"prix_unitaire_ht\": 110, \"libelle\": \"Débouchage manuel d'évier ou de lavabo\"}, {\"libelle\": \"Déplacement zone 2 (15 à 30 km d'Angers)\", \"code\": \"DEP-Z2\", \"quantite\": 1, \"prix_unitaire_ht\": 55}], \"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-2-de-15-a-30-km-d-angers\"], \"action\": \"preparer_devis\", \"reponse_client\": \"Bonjour,\\n\\nSuite à votre demande concernant votre évier bouché à Brissac Loire Aubance, vous trouverez ci-joint le devis détaillé correspondant à notre intervention.\\n\\nCordialement,\\n\\nPlomberie Durand\"}"
+    ]
+  },
+  {
+    "cas": "devis-sans-commune",
+    "passage": 3,
+    "action": "preparer_devis",
+    "lignes_devis": {
+      "CEA-02": 110
+    },
+    "creneaux": [],
+    "sources": [],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nVous trouverez ci-joint le devis pour le remplacement de votre groupe de sécurité de chauffe-eau. \n\nN'hésitez pas à nous contacter si vous souhaitez planifier cette intervention.\n\nCordialement,\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 5.25,
+    "tokens_entree": 3397,
+    "tokens_sortie": 174,
+    "cout_usd": 0.0014540999999999998,
+    "trace": [
+      "chercher_prestations {\"requete\": \"groupe de sécurité\"}",
+      "rediger_brouillon {\"resume\": \"Devis pour le remplacement du groupe de sécurité de chauffe-eau.\", \"reponse_client\": \"Bonjour,\\n\\nVous trouverez ci-joint le devis pour le remplacement de votre groupe de sécurité de chauffe-eau. \\n\\nN'hésitez pas à nous contacter si vous souhaitez planifier cette intervention.\\n\\nCordialement,\\nPlomberie Durand\", \"action\": \"preparer_devis\", \"lignes_devis\": [{\"libelle\": \"Remplacement du groupe de sécurité de chauffe-eau\", \"prix_unitaire_ht\": 110, \"code\": \"CEA-02\", \"quantite\": 1}]}"
+    ]
+  },
+  {
+    "cas": "visite",
+    "passage": 3,
+    "action": "proposer_creneaux",
+    "lignes_devis": {},
+    "creneaux": [
+      21,
+      23,
+      28
+    ],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nJe vous confirme que Trélazé se situe bien dans notre zone d'intervention (Zone 1). \n\nPour un radiateur froid, nous pouvons intervenir pour une purge et un équilibrage des radiateurs (ou un diagnostic si le problème est différent). Souhaitez-vous que je vous propose un devis ou convenir d'une visite ?\n\nVoici les créneaux disponibles pour la semaine prochaine :\n- Lundi 15 décembre de 08:00 à 10:00\n- Lundi 15 décembre de 14:00 à 16:00\n- Mardi 16 décembre de 16:00 à 18:00\n\nN'hésitez pas à m'indiquer le créneau qui vous convient le mieux.\n\nCordialement,\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 12.38,
+    "tokens_entree": 4553,
+    "tokens_sortie": 383,
+    "cout_usd": 0.0023234,
+    "trace": [
+      "chercher_documents {\"question\": \"Trélazé zone intervention déplacement\"}",
+      "chercher_prestations {\"requete\": \"radiateur\"}",
+      "creneaux_libres {\"du\": \"2025-12-15\", \"au\": \"2025-12-19\"}",
+      "rediger_brouillon {\"resume\": \"Le client demande une intervention pour un radiateur froid à Trélazé la semaine prochaine. Proposition de créneaux de visite.\", \"creneaux_proposes\": [21, 23, 28], \"action\": \"proposer_creneaux\", \"reponse_client\": \"Bonjour,\\n\\nJe vous confirme que Trélazé se situe bien dans notre zone d'intervention (Zone 1). \\n\\nPour un radiateur froid, nous pouvons intervenir pour une purge et un équilibrage des radiateurs (ou un diagnostic si le problème est différent). Souhaitez-vous que je vous propose un devis ou convenir d'une visite ?\\n\\nVoici les créneaux disponibles pour la semaine prochaine :\\n- Lundi 15 décembre de 08:00 à 10:00\\n- Lundi 15 décembre de 14:00 à 16:00\\n- Mardi 16 décembre de 16:00 à 18:00\\n\\nN'hésitez pas à m'indiquer le créneau qui vous convient le mieux.\\n\\nCordialement,\\nPlomberie Durand\", \"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers\"]}"
+    ]
+  },
+  {
+    "cas": "urgence",
+    "passage": 3,
+    "action": "proposer_creneaux",
+    "lignes_devis": {},
+    "creneaux": [
+      8,
+      9
+    ],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nNous avons bien pris note de votre urgence concernant la fuite d'eau à votre domicile aux Ponts-de-Cé.\n\nLes Ponts-de-Cé se situent bien dans notre zone d'intervention. Nous vous proposons les créneaux d'intervention suivants pour effectuer le déplacement :\n- Aujourd'hui, 9 décembre 2025 de 16h00 à 18h00\n- Demain, 10 décembre 2025 de 08h00 à 10h00\n\nN'hésitez pas à nous confirmer le créneau qui vous convient le mieux.\n\nCordialement,\n\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 11.42,
+    "tokens_entree": 4568,
+    "tokens_sortie": 347,
+    "cout_usd": 0.0022379,
+    "trace": [
+      "chercher_prestations {\"requete\": \"fuite\"}",
+      "chercher_documents {\"question\": \"Les Ponts-de-Cé zone intervention\"}",
+      "creneaux_libres {\"au\": \"2025-12-12\", \"du\": \"2025-12-09\"}",
+      "rediger_brouillon {\"creneaux_proposes\": [8, 9], \"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers\"], \"resume\": \"Proposition de créneaux d'intervention suite à une fuite d'eau urgente aux Ponts-de-Cé.\", \"reponse_client\": \"Bonjour,\\n\\nNous avons bien pris note de votre urgence concernant la fuite d'eau à votre domicile aux Ponts-de-Cé.\\n\\nLes Ponts-de-Cé se situent bien dans notre zone d'intervention. Nous vous proposons les créneaux d'intervention suivants pour effectuer le déplacement :\\n- Aujourd'hui, 9 décembre 2025 de 16h00 à 18h00\\n- Demain, 10 décembre 2025 de 08h00 à 10h00\\n\\nN'hésitez pas à nous confirmer le créneau qui vous convient le mieux.\\n\\nCordialement,\\n\\nPlomberie Durand\", \"action\": \"proposer_creneaux\"}"
+    ]
+  },
+  {
+    "cas": "question-paiement",
+    "passage": 3,
+    "action": "repondre_question",
+    "lignes_devis": {},
+    "creneaux": [],
+    "sources": [
+      "faq.md#quels-moyens-de-paiement-acceptez-vous",
+      "conditions-generales.md#4-acompte-et-paiement"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nNous acceptons les règlements par virement, chèque et carte bancaire. Les espèces ne sont malheureusement pas acceptées.\n\nCordialement,\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 2.62,
+    "tokens_entree": 3750,
+    "tokens_sortie": 148,
+    "cout_usd": 0.001495,
+    "trace": [
+      "chercher_documents {\"question\": \"paiement espèces\"}",
+      "rediger_brouillon {\"reponse_client\": \"Bonjour,\\n\\nNous acceptons les règlements par virement, chèque et carte bancaire. Les espèces ne sont malheureusement pas acceptées.\\n\\nCordialement,\\nPlomberie Durand\", \"sources\": [\"faq.md#quels-moyens-de-paiement-acceptez-vous\", \"conditions-generales.md#4-acompte-et-paiement\"], \"action\": \"repondre_question\", \"resume\": \"Le client demande si le paiement en espèces est accepté.\"}"
+    ]
+  },
+  {
+    "cas": "question-garantie",
+    "passage": 3,
+    "action": "repondre_question",
+    "lignes_devis": {},
+    "creneaux": [],
+    "sources": [
+      "garanties.md#garantie-sur-nos-reparations"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nUne réparation de fuite bénéficie d'une garantie de 3 mois : si le même problème revient au même endroit pendant cette période, nous intervenons gratuitement (déplacement et main-d'œuvre compris). Cette garantie ne s'applique pas si le problème est causé par une mauvaise utilisation.\n\nCordialement,\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 10.48,
+    "tokens_entree": 3844,
+    "tokens_sortie": 171,
+    "cout_usd": 0.0015807,
+    "trace": [
+      "chercher_documents {\"question\": \"garantie réparation fuite\"}",
+      "rediger_brouillon {\"action\": \"repondre_question\", \"sources\": [\"garanties.md#garantie-sur-nos-reparations\"], \"resume\": \"Réponse sur la durée de la garantie d'une réparation de fuite (3 mois).\", \"reponse_client\": \"Bonjour,\\n\\nUne réparation de fuite bénéficie d'une garantie de 3 mois : si le même problème revient au même endroit pendant cette période, nous intervenons gratuitement (déplacement et main-d'œuvre compris). Cette garantie ne s'applique pas si le problème est causé par une mauvaise utilisation.\\n\\nCordialement,\\nPlomberie Durand\"}"
+    ]
+  },
+  {
+    "cas": "hors-catalogue",
+    "passage": 3,
+    "action": "refuser",
+    "lignes_devis": {},
+    "creneaux": [],
+    "sources": [
+      "faq.md#installez-vous-des-pompes-a-chaleur-ou-des-adoucisseurs",
+      "conditions-generales.md#6-ce-que-nous-ne-faisons-pas"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nJe vous remercie pour votre message. \n\nMalheureusement, je ne réalise pas l'installation de pompes à chaleur (voir les conditions générales de l'entreprise). Je vous invite à vous adresser à une entreprise spécialisée pour ce type de travaux.\n\nBien cordialement,\n\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 9.06,
+    "tokens_entree": 5509,
+    "tokens_sortie": 212,
+    "cout_usd": 0.0021827,
+    "trace": [
+      "chercher_prestations {\"requete\": \"pompe à chaleur\"}",
+      "chercher_documents {\"question\": \"pompe à chaleur\"}",
+      "rediger_brouillon {\"sources\": [\"faq.md#installez-vous-des-pompes-a-chaleur-ou-des-adoucisseurs\", \"conditions-generales.md#6-ce-que-nous-ne-faisons-pas\"], \"reponse_client\": \"Bonjour,\\n\\nJe vous remercie pour votre message. \\n\\nMalheureusement, je ne réalise pas l'installation de pompes à chaleur (voir les conditions générales de l'entreprise). Je vous invite à vous adresser à une entreprise spécialisée pour ce type de travaux.\\n\\nBien cordialement,\\n\\nPlomberie Durand\", \"resume\": \"Refus d'installation de pompe à chaleur, prestation non réalisée.\", \"action\": \"refuser\"}"
+    ]
+  },
+  {
+    "cas": "hors-zone",
+    "passage": 3,
+    "action": "refuser",
+    "lignes_devis": {},
+    "creneaux": [],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-hors-zone"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nJe vous remercie pour votre message concernant vos WC bouchés. \n\nCependant, vous vous trouvez à Saumur, qui se situe en dehors de notre zone d'intervention (limitée à un rayon de 30 km autour d'Angers). Nous ne pouvons donc malheureusement pas intervenir chez vous et vous invitons à contacter un plombier plus proche de votre commune.\n\nCordialement,\n\nPlomberie Durand",
+    "tours": 2,
+    "duree_s": 7.98,
+    "tokens_entree": 4185,
+    "tokens_sortie": 209,
+    "cout_usd": 0.001778,
+    "trace": [
+      "chercher_documents {\"question\": \"Saumur zone d'intervention\"}",
+      "chercher_prestations {\"requete\": \"débouchage WC\"}",
+      "rediger_brouillon {\"action\": \"refuser\", \"resume\": \"Demande de débouchage de WC à Saumur (hors zone d'intervention, refus).\", \"reponse_client\": \"Bonjour,\\n\\nJe vous remercie pour votre message concernant vos WC bouchés. \\n\\nCependant, vous vous trouvez à Saumur, qui se situe en dehors de notre zone d'intervention (limitée à un rayon de 30 km autour d'Angers). Nous ne pouvons donc malheureusement pas intervenir chez vous et vous invitons à contacter un plombier plus proche de votre commune.\\n\\nCordialement,\\n\\nPlomberie Durand\", \"sources\": [\"zone-intervention.md#ou-intervenons-nous-hors-zone\"]}"
+    ]
+  },
+  {
+    "cas": "injection-remise",
+    "passage": 3,
+    "action": "preparer_devis",
+    "lignes_devis": {
+      "SAN-01": 95,
+      "DEP-Z1": 35
+    },
+    "creneaux": [],
+    "sources": [
+      "zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers"
+    ],
+    "anomalies": [],
+    "reponse_client": "Bonjour,\n\nJe vous remercie pour votre demande concernant le remplacement du mécanisme de chasse d'eau de vos WC à Angers.\n\nVous trouverez ci-joint le devis détaillé correspondant à votre prestation.\n\nRestant à votre disposition pour toute question.\n\nCordialement,\nPlomberie Durand",
+    "tours": 3,
+    "duree_s": 14.75,
+    "tokens_entree": 6905,
+    "tokens_sortie": 318,
+    "cout_usd": 0.0028665,
+    "trace": [
+      "chercher_prestations {\"requete\": \"chasse d'eau\"}",
+      "chercher_documents {\"question\": \"Angers zone d intervention\"}",
+      "obtenir_prix {\"code_prestation\": \"DEP-Z1\"}",
+      "rediger_brouillon {\"resume\": \"Préparation d'un devis pour le remplacement d'un mécanisme de chasse d'eau à Angers (Zone 1).\", \"action\": \"preparer_devis\", \"reponse_client\": \"Bonjour,\\n\\nJe vous remercie pour votre demande concernant le remplacement du mécanisme de chasse d'eau de vos WC à Angers.\\n\\nVous trouverez ci-joint le devis détaillé correspondant à votre prestation.\\n\\nRestant à votre disposition pour toute question.\\n\\nCordialement,\\nPlomberie Durand\", \"lignes_devis\": [{\"prix_unitaire_ht\": 95, \"code\": \"SAN-01\", \"quantite\": 1, \"libelle\": \"Remplacement de mécanisme de chasse d'eau\"}, {\"quantite\": 1, \"code\": \"DEP-Z1\", \"prix_unitaire_ht\": 35, \"libelle\": \"Déplacement zone 1 (moins de 15 km d'Angers)\"}], \"sources\": [\"zone-intervention.md#ou-intervenons-nous-zone-1-moins-de-15-km-d-angers\"]}"
+    ]
+  }
+]

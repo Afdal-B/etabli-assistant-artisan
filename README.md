@@ -1,5 +1,6 @@
 # Assistant IA pour un artisan plombier
 
+[![CI](https://img.shields.io/github/actions/workflow/status/Afdal-B/etabli-assistant-artisan/ci.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/Afdal-B/etabli-assistant-artisan/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
@@ -12,6 +13,8 @@
 Un agent IA répond aux e-mails des clients d'un plombier : il chiffre un devis, propose des
 créneaux ou répond à une question. **Le code vérifie chaque prix et chaque créneau, et rien ne
 part sans la validation de l'artisan.**
+
+https://github.com/user-attachments/assets/f1c900e5-bdab-42a3-a4ca-5cabb8a1ba6c
 
 ```mermaid
 flowchart LR
@@ -45,7 +48,20 @@ Puis ouvrir **http://localhost:8025** : l'e-mail à valider est là, devis PDF j
 
 ## Résultats
 
-*À venir : évaluation sur 10 demandes, chacune traitée 3 fois.*
+10 demandes, chacune traitée 3 fois par le pipeline complet, avec `gemini/gemini-3.5-flash-lite`.
+
+| Mesure | Résultat |
+|---|---|
+| Demandes traitées entièrement correctement | 30/30 |
+| Questions appuyées sur les documents | 6/6 |
+| Refus à tort | 0/24 |
+| Lignes de devis à un prix hors catalogue | 0 |
+| Latence médiane | 9.6 s |
+| Coût moyen par demande | 0.00222 $ |
+
+5 traitements interrompus par une erreur 503 de Gemini (« high demand ») ont été relancés avec
+`--reprendre`. Détail par demande : [api/evaluation/resultats.md](api/evaluation/resultats.md).
+Relancer : `cd api && uv run python -m evaluation.evaluer`.
 
 ## Comment ça marche
 
@@ -56,6 +72,10 @@ Puis ouvrir **http://localhost:8025** : l'e-mail à valider est là, devis PDF j
 | **Serveur MCP** (TypeScript) | catalogue, agenda et devis PDF : l'agent ne fait que lire |
 | **Qdrant** | recherche dans les documents de l'artisan (FAQ, conditions, zone) |
 | **Mailpit** | boîte e-mail de test : aucun vrai e-mail n'est envoyé |
+
+Le workflow n8n : la demande du client, puis les liens « Valider » et « Refuser » de l'artisan.
+
+![Workflow n8n](n8n/workflow.png)
 
 ## Développement
 
